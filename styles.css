@@ -1464,5 +1464,130 @@ textarea.form-input {
 }
 
 .imf-content-layout {
-  margin-bottom: 1.5rem; /* diminui */
+  margin-bottom: 1.5rem;
+}
+
+.logo-container .logo {
+    /* Define a altura fixa igual à do footer */
+    height: 45px !important; 
+    
+    /* Força a largura a ser calculada automaticamente baseada na altura */
+    width: auto !important;
+    
+    /* Impede que o navegador "esmague" a imagem */
+    object-fit: contain;
+    
+    /* Garante que o container pai não limite o tamanho */
+    max-width: none !important;
+    max-height: none !important;
+}
+
+.logo-container {
+    width: auto;      /* Deixa o container expandir conforme o tamanho da logo */
+    display: flex;    /* Garante um alinhamento melhor */
+    align-items: center;
+}
+
+.platform-img {
+    transform: scale(1.4); /* Aumenta em 20% */
+    transition: transform 0.3s ease; /* Efeito suave */
+}
+
+/* Container do carrossel */
+.logos-carousel {
+  overflow: hidden; /* Esconde o que sai da tela */
+  padding: 40px 0;
+  background: transparent;
+  width: 100%;
+}
+
+/* A trilha que move as logos */
+.logos-track {
+  display: flex;
+  width: calc(250px * 18); /* Largura: tamanho da logo * quantidade total */
+  animation: scroll 30s linear infinite; /* Animação infinita */
+}
+
+/* Item individual da logo */
+.logo-item {
+  width: 250px; /* Aumentei o espaço de cada logo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 40px; /* Espaçamento entre as logos */
+}
+
+/* A imagem da logo em si */
+.logo-item img {
+  height: 60px; /* Aumentei a altura (era geralmente 40px) */
+  width: auto;
+  filter: grayscale(100%); /* Opcional: deixa cinza para visual profissional */
+  opacity: 0.7;
+  transition: all 0.3s ease;
+  object-fit: contain;
+}
+
+.logo-item img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.1); /* Efeito de aumento ao passar o mouse */
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Multiplique o width (200px) pelo número de logos ÚNICAS (9) */
+    transform: translateX(calc(-200px * 9)); 
+  }
+}
+
+/* Item individual da logo - define o "quadrado" onde a logo vai morar */
+.logo-item {
+  width: 200px;         /* Largura fixa para todas */
+  height: 100px;        /* Altura fixa para todas */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+}
+
+/* A imagem dentro do item */
+.logo-item img {
+  /* Força todas a respeitarem o mesmo limite */
+  max-width: 100%;      
+  max-height: 80%;      /* Ajuste esse % para aumentar/diminuir o tamanho geral */
+  
+  /* Mantém a proporção sem achatar e centraliza no espaço */
+  object-fit: contain;  
+  
+  /* Visual */
+  filter: grayscale(100%);
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.logo-item img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.logo-container .logo {
+    /* Aumentamos de 45px para 60px (ou o valor que preferir) */
+    height: 60px !important; 
+    
+    /* Importante para não achatar */
+    width: auto !important; 
+    
+    /* Garante que a imagem mantenha a proporção original */
+    object-fit: contain;
+    
+    /* Remove limites que podem estar "espremendo" a logo */
+    max-width: none !important;
+    max-height: none !important;
+    
+    /* Ajuste de margem se necessário para centralizar na barra */
+    display: block;
+    padding: 5px 0;
 }
